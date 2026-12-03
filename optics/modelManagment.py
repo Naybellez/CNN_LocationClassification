@@ -72,48 +72,14 @@ def choose_model2(model_name, lin_lay, dropout):
         print('Model Name Not Recognised')
 
 
-def get_lin_lay(model_card, resolution):
-    """
-    Takes in model_card and specified resoltion
-    Returns the corresponing classification head input size
-    Model card is a dictionary
-    Resolution is a key
-    f_lin_lay is a value
-    """
-    if resolution == [452, 144]:
-        lin_lay = model_card['f_lin_lay'][0]
-    elif resolution == [226, 72]:
-        lin_lay = model_card['f_lin_lay'][1]
-    elif resolution == [113, 36]:
-        lin_lay = model_card['f_lin_lay'][2]
-    elif resolution == [57, 18]:
-        lin_lay = model_card['f_lin_lay'][3]
-    elif resolution == [29, 9]:
-        lin_lay = model_card['f_lin_lay'][4]
-    elif resolution == [15, 5]:
-        lin_lay = model_card['f_lin_lay'][5]
-    elif resolution == [8, 3]:
-        lin_lay = model_card['f_lin_lay'][6]
-    else:
-        print("PARAMETER NOT FOUND: \n f_lin_lay FROM MODEL CARD")
-    return lin_lay
 
-
-
-def load_pretrained_model(dir_pkl, pkl_name, model_name, res:str):
+def load_weights(dir_pkl, pkl_name,):
     """
-    Takes model and resolution -> to return model architecture of correct size for model_state_dict
-    Loads model architecture
+    Takes path of pkl file and file name
     Retrieves pickle file containing a model_state_dict
-    Loads model_state_dict into model
-    Returns model with pretrained weights
+    Returns loaded pkl
     """
-    from modelCards import Cards
-    C = Cards() 
     
-    linlay = C.modname2linlay(model_name, res)
-    model = choose_model(model_name, linlay, dropout=0.2) #
-    print("Loading Weights into model...")
     try:
         with open(dir_pkl+pkl_name, 'rb') as f:
             model_pkl = torch.load(f)
@@ -123,9 +89,7 @@ def load_pretrained_model(dir_pkl, pkl_name, model_name, res:str):
             model_pkl = pickle.load(f)
             print("pkl load")
             
-    model.load_state_dict(model_pkl['model.state_dict'])
-    print("Done")
-    return model
+    return model_pkl
 
 
 def choose_scheduler(save_dict, optimizer):
