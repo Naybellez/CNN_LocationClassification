@@ -1,2 +1,23 @@
-this is a git repo for ant vis classification
+Location classification task using Convolutional Neural Networks on the AntEye dataset. 
 
+Python, py, ipynb, Pytorch, WandB, sklearn, numpy, matplotlib, pickle, GradCam.
+
+Folder Optics contains folders 'Batchcode', 'Unbatched code', and 'CAM'
+    which contain ipynb files specific to run simulations where dataloaders are used, dataloaders are not used, and to create CAM images using trained models, respectively.
+Optics also contains py files holding functions that are used accross simulations.
+
+It is recommended to run training simulations from the 'Batchcode' folder, the ipynb file is set up to also run a test after training epochs are complete and produce graphs 
+    eg. learning curves (to track loss over epochs) and a confusion matrix (of test labels and predictions).
+
+The '_localDir' variable in the 2nd code cell should be edited to contain YOUR local path to this repo. Download the AntEye dataset to this location as well.
+The AntEye dataset can be downloaded from Figshare: https://doi.org/10.6084/m9.figshare.30383653
+
+The code is written so that mutliple simulations are run in succession, each with a unique combination of model parameters.
+    The 'cards' lists at the bottom of the 5th code cell contain the parameters. Forloops are used to iterate through them in the 8th cell.
+
+WandB is included as the simulation manager, this will require creation of an account.
+Simulation parameters, metrics and model weights are saved into a pickle file with a simulation specific name.
+
+The pickle file can then be used in the 'CAM' ipynb file to create Class Activation Mapping images of model predictions.
+The CAM code was written using the pytorch-grad-cam repo from jacobgil: https://github.com/jacobgil/pytorch-grad-cam
+This code creates overlayed attention heatmaps ontop of the input image. The attention heatmap can help identify areas or features in an image that influence model predication.
